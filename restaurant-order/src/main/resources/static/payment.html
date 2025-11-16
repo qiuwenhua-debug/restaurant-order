@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>支付管理</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>💰 支付管理</h1>
+        <a href="index.html">← 返回首页</a>
+        <!-- 🆕 添加用户信息和退出按钮 -->
+        <div style="position: absolute; top: 20px; right: 20px; display: flex; align-items: center; gap: 15px;">
+            <span style="color: #667eea; font-weight: 500;">
+                👤 <span id="currentUserName"></span>
+            </span>
+            <button onclick="logout()" style="background: #e74c3c; padding: 8px 15px; border-radius: 5px; border: none; color: white; cursor: pointer;">
+                🚪 退出
+            </button>
+        </div>
+    </div>
+
+    <div style="margin: 20px 0;">
+        <button onclick="showAddModal()">➕ 创建支付</button>
+        <button onclick="loadPayments()">🔄 刷新</button>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>支付ID</th>
+            <th>订单ID</th>
+            <th>支付金额</th>
+            <th>支付方式</th>
+            <th>支付时间</th>
+            <th>状态</th>
+            <th>操作</th>
+        </tr>
+        </thead>
+        <tbody id="paymentBody">
+        <tr><td colspan="7" style="text-align:center;">加载中...</td></tr>
+        </tbody>
+    </table>
+
+    <div class="pagination">
+        <button onclick="prevPage()">← 上一页</button>
+        <span>第 <span id="currentPage">1</span> 页 / 共 <span id="totalPages">1</span> 页</span>
+        <button onclick="nextPage()">下一页 →</button>
+    </div>
+</div>
+
+<!-- 创建支付弹窗 -->
+<div id="paymentModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2>创建支付</h2>
+        <form id="paymentForm" onsubmit="savePayment(event)">
+            <label>选择订单:</label>
+            <select id="orderId" required onchange="loadOrderInfo()">
+                <option value="">请选择订单</option>
+            </select>
+
+            <div id="orderInfo" style="margin: 10px 0; padding: 10px; background: #f8f9ff; border-radius: 5px; display: none;">
+                <p><strong>订单信息:</strong></p>
+                <p id="orderDetails"></p>
+            </div>
+
+            <label>支付金额:</label>
+            <input type="number" id="amount" required min="0" step="0.01" placeholder="例如: 128.00">
+
+            <label>支付方式:</label>
+            <select id="paymentMethod" required>
+                <option value="">请选择支付方式</option>
+                <option value="现金">💵 现金</option>
+                <option value="支付宝">💙 支付宝</option>
+                <option value="微信">💚 微信</option>
+                <option value="银行卡">💳 银行卡</option>
+            </select>
+
+            <div style="margin-top: 20px;">
+                <button type="submit">💾 创建支付</button>
+                <button type="button" onclick="closeModal()">❌ 取消</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/payment.js"></script>
+<!-- 🆕 登录检查 -->
+<script src="js/auth.js"></script>
+</body>
+</html>

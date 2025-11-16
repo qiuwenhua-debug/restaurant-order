@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>餐厅点餐系统</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>🍽️ 餐厅点餐系统</h1>
+        <p>欢迎使用餐厅管理系统</p>
+        <!-- 🆕 添加用户信息和退出按钮 -->
+        <div style="position: absolute; top: 20px; right: 20px; display: flex; align-items: center; gap: 15px;">
+            <span style="color: #667eea; font-weight: 500;">
+                👤 <span id="currentUserName"></span>
+            </span>
+            <button onclick="logout()" style="background: #e74c3c; padding: 8px 15px; border-radius: 5px; border: none; color: white; cursor: pointer;">
+                🚪 退出
+            </button>
+        </div>
+    </div>
+
+    <div class="menu-grid">
+        <div class="menu-card">
+            <h2>🪑 餐桌管理</h2>
+            <p>管理餐厅的所有餐桌信息</p>
+            <a href="table.html" class="btn">进入管理</a>
+        </div>
+
+        <div class="menu-card">
+            <h2>📋 菜品管理</h2>
+            <p>管理餐厅的菜品信息</p>
+            <a href="menu.html" class="btn">进入管理</a>
+        </div>
+
+        <div class="menu-card">
+            <h2>📝 订单管理</h2>
+            <p>查看和管理所有订单</p>
+            <a href="order.html" class="btn">进入管理</a>
+        </div>
+
+        <div class="menu-card">
+            <h2>💰 支付管理</h2>
+            <p>管理订单支付信息</p>
+            <a href="payment.html" class="btn">进入管理</a>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>餐厅点餐系统 1.0</p>
+    </div>
+</div>
+
+<!-- 🆕 登录检查 -->
+<script src="js/auth.js"></script>
+</body>
+</html>

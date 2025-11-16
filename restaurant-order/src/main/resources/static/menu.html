@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>菜品管理</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>📋 菜品管理</h1>
+        <a href="index.html">← 返回首页</a>
+        <!-- 🆕 添加用户信息和退出按钮 -->
+        <div style="position: absolute; top: 20px; right: 20px; display: flex; align-items: center; gap: 15px;">
+            <span style="color: #667eea; font-weight: 500;">
+                👤 <span id="currentUserName"></span>
+            </span>
+            <button onclick="logout()" style="background: #e74c3c; padding: 8px 15px; border-radius: 5px; border: none; color: white; cursor: pointer;">
+                🚪 退出
+            </button>
+        </div>
+    </div>
+
+    <div style="margin: 20px 0;">
+        <button onclick="showAddModal()">➕ 添加菜品</button>
+        <button onclick="loadMenus()">🔄 刷新</button>
+        <button onclick="loadAvailableMenus()">✅ 查看可用菜品</button>
+        <button onclick="loadCategories()">📑 查看分类</button>
+    </div>
+
+    <table id="menuList">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>菜品名称</th>
+            <th>分类</th>
+            <th>价格</th>
+            <th>描述</th>
+            <th>状态</th>
+            <th>操作</th>
+        </tr>
+        </thead>
+        <tbody id="menuBody">
+        <tr><td colspan="7" style="text-align:center;">加载中...</td></tr>
+        </tbody>
+    </table>
+
+    <div class="pagination">
+        <button onclick="prevPage()">← 上一页</button>
+        <span>第 <span id="currentPage">1</span> 页 / 共 <span id="totalPages">1</span> 页</span>
+        <button onclick="nextPage()">下一页 →</button>
+    </div>
+</div>
+
+<!-- 添加/编辑弹窗 -->
+<div id="menuModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2 id="modalTitle">添加菜品</h2>
+        <form id="menuForm" onsubmit="saveMenu(event)">
+            <input type="hidden" id="menuId">
+
+            <label>菜品名称:</label>
+            <input type="text" id="dishName" required placeholder="例如: 宫保鸡丁">
+
+            <label>分类:</label>
+            <input type="text" id="category" required placeholder="例如: 热菜">
+
+            <label>价格:</label>
+            <input type="number" id="price" required min="0" step="0.01" placeholder="例如: 38.00">
+
+            <label>描述:</label>
+            <textarea id="description" placeholder="菜品描述（可选）"></textarea>
+
+            <label>状态:</label>
+            <select id="status">
+                <option value="上架">上架</option>
+                <option value="下架">下架</option>
+            </select>
+
+            <div style="margin-top: 20px;">
+                <button type="submit">💾 保存</button>
+                <button type="button" onclick="closeModal()">❌ 取消</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/menu.js"></script>
+<!-- 🆕 登录检查 -->
+<script src="js/auth.js"></script>
+</body>
+</html>

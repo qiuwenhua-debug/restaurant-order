@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>餐桌管理</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>🪑 餐桌管理</h1>
+        <a href="index.html">← 返回首页</a>
+        <!-- 🆕 添加用户信息和退出按钮 -->
+        <div style="position: absolute; top: 20px; right: 20px; display: flex; align-items: center; gap: 15px;">
+            <span style="color: #667eea; font-weight: 500;">
+                👤 <span id="currentUserName"></span>
+            </span>
+            <button onclick="logout()" style="background: #e74c3c; padding: 8px 15px; border-radius: 5px; border: none; color: white; cursor: pointer;">
+                🚪 退出
+            </button>
+        </div>
+    </div>
+
+    <div style="margin: 20px 0;">
+        <button onclick="showAddModal()">➕ 添加餐桌</button>
+        <button onclick="loadTables()">🔄 刷新</button>
+        <button onclick="loadAvailableTables()">✅ 查看空闲餐桌</button>
+    </div>
+
+    <table id="tableList">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>桌号</th>
+            <th>座位数</th>
+            <th>状态</th>
+            <th>操作</th>
+        </tr>
+        </thead>
+        <tbody id="tableBody">
+        <tr><td colspan="5" style="text-align:center;">加载中...</td></tr>
+        </tbody>
+    </table>
+
+    <div class="pagination">
+        <button onclick="prevPage()">← 上一页</button>
+        <span>第 <span id="currentPage">1</span> 页 / 共 <span id="totalPages">1</span> 页</span>
+        <button onclick="nextPage()">下一页 →</button>
+    </div>
+</div>
+
+<!-- 添加/编辑弹窗 -->
+<div id="tableModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2 id="modalTitle">添加餐桌</h2>
+        <form id="tableForm" onsubmit="saveTable(event)">
+            <input type="hidden" id="tableId">
+
+            <label>桌号:</label>
+            <input type="text" id="tableNumber" required placeholder="例如: 1号桌">
+
+            <label>座位数:</label>
+            <input type="number" id="seatCount" required min="1" placeholder="例如: 4">
+
+            <label>状态:</label>
+            <select id="status">
+                <option value="空闲">空闲</option>
+                <option value="占用">占用</option>
+                <option value="预订">预订</option>
+            </select>
+
+            <div style="margin-top: 20px;">
+                <button type="submit">💾 保存</button>
+                <button type="button" onclick="closeModal()">❌ 取消</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/table.js"></script>
+<!-- 🆕 登录检查 -->
+<script src="js/auth.js"></script>
+</body>
+</html>

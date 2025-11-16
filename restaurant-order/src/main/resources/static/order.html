@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>订单管理</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>📝 订单管理</h1>
+        <a href="index.html">← 返回首页</a>
+        <!-- 🆕 添加用户信息和退出按钮 -->
+        <div style="position: absolute; top: 20px; right: 20px; display: flex; align-items: center; gap: 15px;">
+            <span style="color: #667eea; font-weight: 500;">
+                👤 <span id="currentUserName"></span>
+            </span>
+            <button onclick="logout()" style="background: #e74c3c; padding: 8px 15px; border-radius: 5px; border: none; color: white; cursor: pointer;">
+                🚪 退出
+            </button>
+        </div>
+    </div>
+
+    <div style="margin: 20px 0;">
+        <button onclick="showAddModal()">➕ 创建订单</button>
+        <button onclick="loadOrders()">🔄 刷新</button>
+        <button onclick="loadOngoingOrders()">⏳ 进行中的订单</button>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>订单ID</th>
+            <th>餐桌号</th>
+            <th>订单时间</th>
+            <th>总金额</th>
+            <th>状态</th>
+            <th>操作</th>
+        </tr>
+        </thead>
+        <tbody id="orderBody">
+        <tr><td colspan="6" style="text-align:center;">加载中...</td></tr>
+        </tbody>
+    </table>
+
+    <div class="pagination">
+        <button onclick="prevPage()">← 上一页</button>
+        <span>第 <span id="currentPage">1</span> 页 / 共 <span id="totalPages">1</span> 页</span>
+        <button onclick="nextPage()">下一页 →</button>
+    </div>
+</div>
+
+<!-- 创建订单弹窗 -->
+<div id="orderModal" class="modal">
+    <div class="modal-content" style="max-width: 800px; max-height: 90vh; overflow-y: auto; margin: 20px auto;">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2 style="margin-top: 0;">创建订单</h2>
+        <form id="orderForm" onsubmit="saveOrder(event)">
+            <label style="display: block; margin: 10px 0 5px 0;">选择餐桌:</label>
+            <select id="tableId" required onchange="loadTableInfo()">
+                <option value="">请选择餐桌</option>
+            </select>
+
+            <div id="tableInfo" style="margin: 10px 0; padding: 10px; background: #f8f9ff; border-radius: 5px; display: none;">
+                <p style="margin: 5px 0;"><strong>餐桌信息:</strong></p>
+                <p id="tableDetails" style="margin: 5px 0;"></p>
+            </div>
+
+            <label style="display: block; margin: 10px 0 5px 0;">选择菜品:</label>
+            <div id="menuSelection" style="max-height: 150px; overflow-y: auto; border: 1px solid #ddd; padding: 10px; border-radius: 5px; margin-bottom: 10px; background: white;">
+                <p style="text-align: center; color: #999;">加载中...</p>
+            </div>
+
+            <label style="display: block; margin: 10px 0 5px 0;">已选菜品:</label>
+            <div id="selectedItems" style="max-height: 120px; overflow-y: auto; min-height: 60px; border: 1px solid #ddd; padding: 10px; border-radius: 5px; background: #f8f9ff; margin-bottom: 10px;">
+                <p style="text-align: center; color: #999;">还没有选择菜品</p>
+            </div>
+
+            <div style="padding: 10px; background: #667eea; color: white; border-radius: 5px; text-align: center; margin-bottom: 15px;">
+                <strong>总金额: ¥<span id="totalAmount">0.00</span></strong>
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+                <button type="submit" style="flex: 1; padding: 12px;">💾 创建订单</button>
+                <button type="button" onclick="closeModal()" style="flex: 1; padding: 12px; background: #95a5a6;">❌ 取消</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- 订单详情弹窗 -->
+<div id="orderDetailModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeDetailModal()">&times;</span>
+        <h2>订单详情</h2>
+        <div id="orderDetailContent" style="padding: 20px;">
+            <p>加载中...</p>
+        </div>
+        <div style="margin-top: 20px; text-align: center;">
+            <button onclick="closeDetailModal()">关闭</button>
+        </div>
+    </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/order.js"></script>
+<!-- 🆕 登录检查 -->
+<script src="js/auth.js"></script>
+</body>
+</html>
